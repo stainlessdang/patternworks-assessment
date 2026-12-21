@@ -49,16 +49,24 @@ def measurement_quantity(m: dict, m_per_pt: float, through_doors: bool) -> float
     raise ValueError(kind)
 
 
-def summary(project: dict, plot: str | None = None) -> dict[str, dict[str, float]]:
-    """{condition_id: {floor: qty, ..., "total": qty}} for one plot (default: the first)."""
-    plot = plot or project.get("plots", ["1"])[0]
+def plots_of(project: dict, plot: str | list[str] | None) -> list[str]:
+    """One plot ("1"), several ("1,2" or a list), or the first plot when none is given."""
+    if not plot:
+        return [project.get("plots", ["1"])[0]]
+    return [p for p in (plot.split(",") if isinstance(plot, str) else plot) if p]
+
+
+def summary(project: dict, plot: str | list[str] | None = None) -> dict[str, dict[str, float]]:
+    """{condition_id: {floor: qty, ..., "total": qty}} for one plot, or the sum of several
+    (default: the first plot)."""
+    plots = set(plots_of(project, plot))
     if not project.get("scale"):
         return {}
     m_per_pt = project["scale"]["mmPerPt"] / 1000
     through = project.get("settings", {}).get("partitionsThroughDoors", True)
     out: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     for m in project["measurements"]:
-        if m.get("plot") != plot or m.get("status") == "rejected":
+        if m.get("plot") not in plots or m.get("status") == "rejected":
             continue
         q = measurement_quantity(m, m_per_pt, through)
         out[m["conditionId"]][m.get("floor") or "-"] += q

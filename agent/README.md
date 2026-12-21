@@ -82,7 +82,7 @@ Records of real drawings go to `data/llm-cache/` (ignored). Records of the eval'
 | `review.py` | The model review: request, record/replay, admission. |
 | `merge.py` | Merging a re-run into reviewed work. |
 | `rules.py` | Conditions, wet and dry room names, the door setting. |
-| `quantities.py` | Quantity per measurement and per plot. Its twin is `web/src/quantities.ts`, and both pass `tests/fixtures/quantity_cases.json`. |
+| `quantities.py` | Quantity per measurement, and per plot or summed over several. Its twin is `web/src/quantities.ts`, and both pass `tests/fixtures/quantity_cases.json`. |
 | `export.py` | The Excel export in the reference layout. |
 | `compare.py` | Reads a reference sheet and writes a results table. |
 | `synth.py` | The seeded synthetic drawing generator with exact answers. |

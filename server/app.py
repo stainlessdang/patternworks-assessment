@@ -192,9 +192,11 @@ def drawing(slug: str):
 
 @app.get("/api/projects/{slug}/export.xlsx")
 def export_xlsx(slug: str, plot: str = "1"):
+    """One plot (`plot=1`) or the sum of several (`plot=1,2`)."""
     from takeoff_agent.export import to_xlsx
     p = _read(slug)
-    fname = re.sub(r"[^A-Za-z0-9 ._-]+", "", f"{p.get('name', slug)} - quantities plot {plot}.xlsx")
+    label = f"plot {plot}" if "," not in plot else "plots " + "+".join(plot.split(","))
+    fname = re.sub(r"[^A-Za-z0-9 +._-]+", "", f"{p.get('name', slug)} - quantities {label}.xlsx")
     return Response(to_xlsx(p, plot), media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                     headers={"Content-Disposition": f'attachment; filename="{fname}"'})
 

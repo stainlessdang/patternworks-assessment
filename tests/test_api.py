@@ -121,3 +121,21 @@ def test_app_page_is_not_cached(api):
     if not appmod.WEB.exists():
         pytest.skip("web app not built")
     assert client.get("/").headers.get("cache-control") == "no-cache"
+
+
+def test_xlsx_export_can_total_both_plots(api, make_synth):
+    client, _ = api
+    from takeoff_agent.compare import read_reference
+    import io, tempfile, os
+    path, _s = make_synth(2)
+    with open(path, "rb") as f:
+        slug = client.post("/api/projects", data={"name": "Pair"}, files={"drawing": ("d.pdf", f, "application/pdf")}).json()["slug"]
+    client.post(f"/api/projects/{slug}/agent", params={"wait": True, "review": False})
+    one, both = client.get(f"/api/projects/{slug}/export.xlsx", params={"plot": "1"}), client.get(f"/api/projects/{slug}/export.xlsx", params={"plot": "1,2"})
+    assert "plots 1+2" in both.headers["content-disposition"]
+    def totals(resp):
+        fd, tmp = tempfile.mkstemp(suffix=".xlsx"); os.close(fd)
+        open(tmp, "wb").write(resp.content)
+        return {k: v["total"] for k, v in read_reference(tmp).items()}
+    t1, t2 = totals(one), totals(both)
+    assert all(abs(t2[k] - 2 * t1[k]) < 0.05 for k in t1)   # a mirrored pair is twice one plot
