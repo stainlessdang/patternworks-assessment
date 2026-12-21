@@ -1,0 +1,15 @@
+{
+  "about": "Shared by tests/test_quantities.py and web/src/quantities.test.ts so the Python and TypeScript quantity code give the same answers. mPerPt 0.1 makes 1 point = 0.1 m.",
+  "mPerPt": 0.1,
+  "cases": [
+    {"name": "square area", "m": {"kind": "polygon", "points": [[0, 0], [10, 0], [10, 10], [0, 10]]}, "through": true, "expect": 1.0},
+    {"name": "area with a hole", "m": {"kind": "polygon", "points": [[0, 0], [20, 0], [20, 10], [0, 10]], "holes": [[[2, 2], [4, 2], [4, 4], [2, 4]]]}, "through": true, "expect": 1.96},
+    {"name": "clockwise area is positive", "m": {"kind": "polygon", "points": [[0, 0], [0, 10], [10, 10], [10, 0]]}, "through": true, "expect": 1.0},
+    {"name": "open line", "m": {"kind": "polyline", "points": [[0, 0], [30, 0], [30, 40]]}, "through": true, "expect": 7.0},
+    {"name": "closed line adds the closing edge", "m": {"kind": "polyline", "points": [[0, 0], [30, 0], [30, 40]], "closed": true}, "through": true, "expect": 12.0},
+    {"name": "door gap counted when measuring through doors", "m": {"kind": "polyline", "points": [[0, 0], [50, 0]], "doorGaps": [[[10, 0], [18, 0]]]}, "through": true, "expect": 5.0},
+    {"name": "door gap left out", "m": {"kind": "polyline", "points": [[0, 0], [50, 0]], "doorGaps": [[[10, 0], [18, 0]]]}, "through": false, "expect": 4.2},
+    {"name": "stale door gap off the line is ignored", "m": {"kind": "polyline", "points": [[0, 0], [50, 0]], "doorGaps": [[[10, 30], [18, 30]]]}, "through": false, "expect": 5.0},
+    {"name": "count", "m": {"kind": "point", "points": [[5, 5]]}, "through": true, "expect": 1.0}
+  ]
+}
