@@ -71,7 +71,7 @@ Records of real drawings go to `data/llm-cache/` (ignored). Records of the eval'
 
 ## Re-runs
 
-`merge.merge(current, fresh)` keeps the estimator's work. Hand-drawn items stay, and so do agent items that were accepted, edited or rejected. Fresh proposals replace untouched ones, except where the estimator already dealt with the same item: the same `agentKey`, a key in `project.dismissed` (deleted items), or a kept item in the same place. Ids that collide are renamed, and flags follow the rename. A manual scale, the conditions and the door setting are kept. The server merges against the project as it is on disk when the run ends, under a lock.
+`merge.merge(current, fresh)` keeps the estimator's work. Hand-drawn items stay, and so do agent items that were accepted, edited or rejected. Fresh proposals replace untouched ones, except where the estimator already dealt with the same item: the same `agentKey`, a key in `project.dismissed` (deleted items), or a kept item in the same place. Ids that collide are renamed, and flags follow the rename. A manual scale, the conditions and the door setting are kept. The server merges against the project as it is stored when the run ends.
 
 ## Files
 

@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {"node_modules", ".git", "pack", "data", "scratch", ".pytest_cache", "test-results", "playwright-report", "dist"}
 IGNORED_TOP = {"pack", "data", "scratch"}          # named in docs on purpose, never present in the repository
-EXTERNAL_FLAGS = {"--prefix", "--port", "--host", "--strictPort", "--no-browser", "--profile", "--soft"}
+EXTERNAL_FLAGS = {"--prefix", "--port", "--host", "--strictPort", "--no-browser", "--profile", "--soft", "--prod"}
 CODE_DIRS = ["agent/takeoff_agent", "server", "scripts", "tests", "web/src", "web/e2e", "web", "agent", "."]
 
 

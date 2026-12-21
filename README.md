@@ -8,6 +8,7 @@ An estimator uploads a house-type drawing (vector PDF). The agent measures the d
 - How accuracy is proven, and the eval: [docs/evaluation.md](docs/evaluation.md)
 - Results: [results/sample-a.md](results/sample-a.md) and [results/eval/report.md](results/eval/report.md)
 - Drawings to try by hand: `python scripts/edge_cases.py` builds the walkthrough houses and the edge cases into `scratch/test-drawings/`, runs the agent on each and writes a report there ([docs/evaluation.md](docs/evaluation.md#edge-cases))
+- Deploying to Vercel: [docs/deploy.md](docs/deploy.md)
 - Write-up and client questions: [docs/write-up.md](docs/write-up.md), [docs/client-questions.md](docs/client-questions.md)
 
 ## Run it
@@ -44,10 +45,11 @@ The commands that prove a change are listed in [AGENTS.md](AGENTS.md#before-you-
 |---|---|
 | `agent/` | The agent (`takeoff_agent`) and the recorded reviews used by the eval. See [agent/README.md](agent/README.md). |
 | `server/` | The API that stores projects and runs the agent. See [server/README.md](server/README.md). |
+| `api/` | Vercel's entry point for the server. See [docs/deploy.md](docs/deploy.md). |
 | `web/` | The React app and its browser tests. See [web/README.md](web/README.md). |
 | `tests/` | Python tests: unit, pipeline, review and merge, API. |
 | `scripts/` | `check_docs.py` (docs against code) and `edge_cases.py` (the test drawings). |
-| `docs/` | The product, the measuring rules, the evaluation, the research, the write-up. |
+| `docs/` | The product, the measuring rules, the evaluation, the research, deploying, the write-up. |
 | `results/` | Sample A's results and the eval report and baseline. |
 
 `pack/`, `data/`, `scratch/` and `*.pdf` are ignored: client drawings never enter the repository.

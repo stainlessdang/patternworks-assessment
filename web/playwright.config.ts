@@ -41,7 +41,12 @@ export default defineConfig({
       command: `python -m uvicorn server.app:app --port ${API} --host 127.0.0.1`,
       cwd: ROOT,
       url: `http://127.0.0.1:${API}/api/health`,
-      env: { TAKEOFF_DATA: resolve(TMP, "projects"), TAKEOFF_REVIEW: "replay", TAKEOFF_LLM_CACHE: resolve(ROOT, "agent", "eval-cassettes", "trial0") },
+      // E2E_INLINE_AGENT=1 runs the agent inside the start request, as it runs on Vercel
+      env: {
+        TAKEOFF_DATA: resolve(TMP, "projects"), TAKEOFF_REVIEW: "replay",
+        TAKEOFF_LLM_CACHE: resolve(ROOT, "agent", "eval-cassettes", "trial0"),
+        TAKEOFF_INLINE_AGENT: process.env.E2E_INLINE_AGENT ?? "0",
+      },
       reuseExistingServer: false,
     },
     {

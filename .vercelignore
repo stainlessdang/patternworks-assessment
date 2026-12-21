@@ -1,0 +1,22 @@
+# Never uploaded by `vercel deploy`: client drawings, local projects, secrets and build output.
+pack/
+data/
+scratch/
+*.pdf
+*.xlsx
+*.xls
+*.docx
+*.dwg
+*.dxf
+.env
+.env.*
+.claude/
+**/__pycache__/
+.venv/
+venv/
+web/node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+web/e2e/.tmp/
+results/eval/report.json

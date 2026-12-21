@@ -15,7 +15,7 @@ async function j<T>(r: Response): Promise<T> {
 }
 
 export const api = {
-  health: () => fetch("/api/health").then((r) => j<{ ok: boolean; review: string }>(r)),
+  health: () => fetch("/api/health").then((r) => j<{ ok: boolean; review: string; store?: string; maxUploadMb?: number }>(r)),
   list: () => fetch("/api/projects").then((r) => j<ProjectListItem[]>(r)),
   get: (slug: string) => fetch(`/api/projects/${slug}`).then((r) => j<Project>(r)),
   save: (slug: string, p: Project) =>

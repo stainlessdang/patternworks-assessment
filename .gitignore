@@ -52,3 +52,6 @@ results/eval/report.json
 Thumbs.db
 desktop.ini
 *.log
+
+# Vercel CLI link for this folder
+.vercel/

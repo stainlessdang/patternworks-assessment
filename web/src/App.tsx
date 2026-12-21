@@ -30,8 +30,11 @@ function Home({ onOpen }: { onOpen: (slug: string, autorun: boolean) => void }) 
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [maxMb, setMaxMb] = useState<number | null>(null);
   const refresh = useCallback(() => api.list().then(setList).catch((e) => setError(String(e))), []);
   useEffect(() => void refresh(), [refresh]);
+  useEffect(() => void api.health().then((h) => setMaxMb(h.maxUploadMb ?? null)).catch(() => {}), []);
+  const tooBig = file && maxMb !== null && file.size > maxMb * 1024 * 1024;
 
   const pick = (f: File | undefined) => {
     if (!f) return;
@@ -40,7 +43,7 @@ function Home({ onOpen }: { onOpen: (slug: string, autorun: boolean) => void }) 
   };
   const create = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!file || !name.trim()) return;
+    if (!file || !name.trim() || tooBig) return;
     setBusy(true);
     setError(null);
     try {
@@ -68,10 +71,11 @@ function Home({ onOpen }: { onOpen: (slug: string, autorun: boolean) => void }) 
           <>
             <label>House type name<input value={name} onChange={(e) => setName(e.target.value)} autoFocus data-testid="name" /></label>
             <div className="row">
-              <button className="primary" type="submit" disabled={busy || !name.trim()}>{busy ? "Uploading…" : "Upload and measure"}</button>
+              <button className="primary" type="submit" disabled={busy || !name.trim() || !!tooBig}>{busy ? "Uploading…" : "Upload and measure"}</button>
               <button type="button" onClick={() => setFile(null)} disabled={busy}>Cancel</button>
             </div>
             <p className="muted small">{file.name} · {(file.size / 1e6).toFixed(1)} MB</p>
+            {tooBig && <p className="err small">That drawing is over {maxMb} MB, the most this server accepts.</p>}
           </>
         )}
       </form>
@@ -214,15 +218,38 @@ function Workspace({ slug, autorun, onClose }: { slug: string; autorun: boolean;
   }, [history, commit, job?.running]);
 
   // agent runs
+  const finished = useCallback(async (j: AgentJob) => {
+    setJob(j);
+    if (j.error) setError(j.error);
+    const p = await load();
+    setHistory([]);
+    setSaved("saved");
+    setTab("review");
+    selectOne(null);
+    setHighlight([]);
+    setInspect(false);
+    cursorRef.current = Math.max(0, nextOpen(buildQueue(p, plots), -1));
+    setCursor(cursorRef.current);
+  }, [load, plotKey]);
+  // On a serverless host the start request runs the whole agent before it answers, so progress
+  // shows from the moment it is sent, and the poll leaves the finish to that request.
+  const starting = useRef(false);
   const runAgent = useCallback(async () => {
     setError(null);
     try {
       await flush();
-      setJob(await api.startAgent(slug));
+      starting.current = true;
+      setJob({ running: true, stage: "queued", label: "Starting", error: null });
+      const j = await api.startAgent(slug);
+      starting.current = false;
+      if (j.running) setJob(j);
+      else await finished(j);
     } catch (e) {
+      starting.current = false;
+      setJob(null);
       setError(String(e));
     }
-  }, [flush, slug]);
+  }, [flush, slug, finished]);
   const started = useRef(false);
   useEffect(() => {
     if (autorun && !started.current) {
@@ -235,25 +262,18 @@ function Workspace({ slug, autorun, onClose }: { slug: string; autorun: boolean;
     const t = window.setInterval(async () => {
       try {
         const j = await api.agentStatus(slug);
-        setJob(j);
-        if (!j.running) {
-          if (j.error) setError(j.error);
-          const p = await load();
-          setHistory([]);
-          setSaved("saved");
-          setTab("review");
-          selectOne(null);
-          setHighlight([]);
-          setInspect(false);
-          cursorRef.current = Math.max(0, nextOpen(buildQueue(p, plots), -1));
-          setCursor(cursorRef.current);
+        if (starting.current) {
+          if (j.running) setJob(j);
+          return;
         }
+        if (j.running) setJob(j);
+        else await finished(j);
       } catch (e) {
         setError(String(e));
       }
     }, 700);
     return () => window.clearInterval(t);
-  }, [job?.running, slug, load, plotKey]);
+  }, [job?.running, slug, finished]);
 
   const queue = useMemo(() => (project ? buildQueue(project, plots) : []), [project, plotKey]);
   const prog = progress(queue);

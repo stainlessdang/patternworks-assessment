@@ -17,6 +17,8 @@ pytestmark = pytest.mark.slow
 def api(tmp_path, monkeypatch):
     monkeypatch.setenv("TAKEOFF_DATA", str(tmp_path / "projects"))
     monkeypatch.setenv("TAKEOFF_REVIEW", "off")
+    for k in ("VERCEL", "TAKEOFF_STORE", "TAKEOFF_INLINE_AGENT", "TAKEOFF_MAX_UPLOAD_MB"):
+        monkeypatch.delenv(k, raising=False)
     import server.app as appmod
     appmod = importlib.reload(appmod)
     return TestClient(appmod.app), appmod
@@ -84,7 +86,7 @@ def test_bad_uploads_and_paths(api, tmp_path):
 def test_damaged_project_does_not_break_the_list(api, make_synth):
     client, appmod = api
     slug = upload(client, make_synth(9)[0])
-    (appmod.DATA / slug / "project.json").write_text("{oops", encoding="utf-8")
+    (appmod.STORE.root / slug / "project.json").write_text("{oops", encoding="utf-8")
     lst = client.get("/api/projects").json()
     assert lst[0]["damaged"] is True
 

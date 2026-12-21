@@ -7,3 +7,6 @@ uvicorn[standard]>=0.29
 python-multipart>=0.0.9
 python-dotenv>=1.0
 anthropic>=2.23
+
+# Storage for projects on Vercel (a private Vercel Blob store)
+vercel-blob>=0.5.0

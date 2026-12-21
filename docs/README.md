@@ -41,3 +41,5 @@ The measuring conventions are in [measuring-rules.md](measuring-rules.md). How a
 The client's drawings are confidential. They stay out of the repository: `pack/`, `data/` and `*.pdf` are ignored. So is anything rendered or recorded from them: recorded reviews of a client drawing live under `data/llm-cache/`.
 
 When the model review runs, it sends rendered images of the drawing's plot 1, with the takeoff drawn on, to the Anthropic API under the key in `.env`. Turn the review off to keep a drawing on the machine: run with `--review off`, or start the server with `TAKEOFF_REVIEW=off`. The recorded reviews checked in under `agent/eval-cassettes/` come from synthetic drawings only.
+
+A deployed copy keeps uploaded drawings in its own store and has no sign-in. Upload client drawings only to a deployment that is protected from everyone else ([deploy.md](deploy.md#before-sharing-the-link)).
