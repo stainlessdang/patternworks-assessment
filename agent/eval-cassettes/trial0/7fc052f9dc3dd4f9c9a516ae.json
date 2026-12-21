@@ -1,0 +1,60 @@
+{
+ "key": "7fc052f9dc3dd4f9c9a516ae",
+ "created": "2026-12-20T14:35:28",
+ "promptVersion": "review-4",
+ "model": "claude-opus-5-5",
+ "modelServed": "claude-opus-5-5",
+ "effort": "high",
+ "stopReason": "end_turn",
+ "latencyMs": 22115,
+ "usage": {
+  "input": 7620,
+  "output": 1863
+ },
+ "output": {
+  "rooms": [
+   {
+    "room_id": "GF-1-R1",
+    "wet": false,
+    "reason": "Living room with no sanitaryware or fittings; dry."
+   },
+   {
+    "room_id": "GF-1-R2",
+    "wet": false,
+    "reason": "Hall with the stair flight; circulation only, dry."
+   },
+   {
+    "room_id": "GF-1-R3",
+    "wet": true,
+    "reason": "Named KITCHEN and fully enclosed by partitions with its own door, not open-plan. The house rule therefore gives MR to the whole ceiling and its partition faces. No units are drawn, but the name governs."
+   },
+   {
+    "room_id": "GF-1-R4",
+    "wet": true,
+    "reason": "Cloakroom WC under the stair end; a WC is a wet room by the house rule."
+   },
+   {
+    "room_id": "FF-1-R1",
+    "wet": false,
+    "reason": "Bedroom with no en-suite or sanitaryware shown; dry."
+   },
+   {
+    "room_id": "FF-1-R2",
+    "wet": false,
+    "reason": "Bedroom with no sanitaryware shown; dry."
+   },
+   {
+    "room_id": "FF-1-R3",
+    "wet": false,
+    "reason": "Landing and stairwell circulation; dry."
+   },
+   {
+    "room_id": "FF-1-R4",
+    "wet": true,
+    "reason": "Named BATHROOM; a bathroom is a wet room."
+   }
+  ],
+  "issues": [],
+  "summary": "Plot 1 checks out against the drawing. The floors are 6.14 x 9.30 m, giving 57.06 m2 for the screed and FF ceiling and 55.02 m2 for the GF ceiling less the 2.04 m2 stair flight. Partitions total 29.09 m of centreline, and the external and party wall lengths agree with the dimensions. The MR board is correctly confined to the enclosed kitchen, the WC and the bathroom, with the right partition faces (16.93 m), and nothing needs correcting before pricing."
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "key": "9bf7d290e1fbd3afbc598972",
+ "created": "2026-12-20T14:35:29",
+ "promptVersion": "review-4",
+ "model": "claude-opus-5-5",
+ "modelServed": "claude-opus-5-5",
+ "effort": "high",
+ "stopReason": "end_turn",
+ "latencyMs": 22940,
+ "usage": {
+  "input": 7386,
+  "output": 2220
+ },
+ "output": {
+  "rooms": [
+   {
+    "room_id": "GF-1-R1",
+    "wet": false,
+    "reason": "Living room, no sanitaryware or fittings shown."
+   },
+   {
+    "room_id": "GF-1-R2",
+    "wet": false,
+    "reason": "Hall with the stair flight, a circulation space."
+   },
+   {
+    "room_id": "GF-1-R3",
+    "wet": true,
+    "reason": "Named KITCHEN and enclosed with its own door, so not open-plan. Full MR treatment applies, although no worktops are drawn."
+   },
+   {
+    "room_id": "GF-1-R4",
+    "wet": true,
+    "reason": "Named WC, a small enclosed room off the hall. No sanitaryware is drawn, but the name governs."
+   },
+   {
+    "room_id": "FF-1-R1",
+    "wet": false,
+    "reason": "Bedroom, with no en-suite or basin shown."
+   },
+   {
+    "room_id": "FF-1-R2",
+    "wet": false,
+    "reason": "Bedroom, no sanitaryware."
+   },
+   {
+    "room_id": "FF-1-R3",
+    "wet": false,
+    "reason": "Landing or stairwell, a circulation space."
+   },
+   {
+    "room_id": "FF-1-R4",
+    "wet": true,
+    "reason": "Named BATHROOM, so wet by the house rule. No sanitaryware is drawn."
+   }
+  ],
+  "issues": [
+   {
+    "severity": "warn",
+    "condition": "partitions",
+    "measurement_ids": [
+     "m7",
+     "m8",
+     "m9"
+    ],
+    "message": "The GF partition between LIVING (GF-1-R1) and the KITCHEN/HALL is not measured. It runs the full plot width, about 5.92 m wall face to wall face through the living-room door. It is clearly drawn as a stud partition, and m11 already measures its kitchen face. GF partitions are only 7.95 m against the 13.79 m on the FF. Add about 5.92 m, which gives a plot total of about 27.66 m.",
+    "expected_total": 27.66
+   }
+  ],
+  "summary": "The geometry checks out: the floor outline (53.46 m2), perimeter, external and party walls, the stair deduction (0.9 x 2.18 m flight) and the wet-room MR areas all agree with the drawing. The one item to fix before pricing is the missing ground-floor partition between the living room and the kitchen/hall. It is about 5.92 m, taking the partitions total from 21.74 m to about 27.66 m. Wet-room classification (kitchen, WC, bathroom) is correct, and since the kitchen is enclosed, MR on all of its partition faces is appropriate."
+ }
+}

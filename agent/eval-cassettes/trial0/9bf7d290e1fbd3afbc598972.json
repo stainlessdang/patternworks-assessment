@@ -1,0 +1,73 @@
+{
+ "key": "9bf7d290e1fbd3afbc598972",
+ "created": "2026-12-20T14:35:29",
+ "promptVersion": "review-4",
+ "model": "claude-opus-5-5",
+ "modelServed": "claude-opus-5-5",
+ "effort": "high",
+ "stopReason": "end_turn",
+ "latencyMs": 23616,
+ "usage": {
+  "input": 7386,
+  "output": 2293
+ },
+ "output": {
+  "rooms": [
+   {
+    "room_id": "GF-1-R1",
+    "wet": false,
+    "reason": "Living room with no sanitaryware or fittings shown, so it is a dry room."
+   },
+   {
+    "room_id": "GF-1-R2",
+    "wet": false,
+    "reason": "Hall containing the stair flight, so it is a dry circulation space."
+   },
+   {
+    "room_id": "GF-1-R3",
+    "wet": true,
+    "reason": "Kitchen named on the plan. It is an enclosed room with its own door, not open-plan, so full MR treatment of the ceiling and partition faces is appropriate."
+   },
+   {
+    "room_id": "GF-1-R4",
+    "wet": true,
+    "reason": "WC named on the plan, so it is a wet room under the house rule."
+   },
+   {
+    "room_id": "FF-1-R1",
+    "wet": false,
+    "reason": "Bedroom, so it is a dry room."
+   },
+   {
+    "room_id": "FF-1-R2",
+    "wet": false,
+    "reason": "Bedroom, so it is a dry room."
+   },
+   {
+    "room_id": "FF-1-R3",
+    "wet": false,
+    "reason": "Landing, a circulation space, so it is a dry room."
+   },
+   {
+    "room_id": "FF-1-R4",
+    "wet": true,
+    "reason": "Bathroom named on the plan, so it is a wet room."
+   }
+  ],
+  "issues": [
+   {
+    "severity": "warn",
+    "condition": "partitions",
+    "measurement_ids": [
+     "m7",
+     "m8",
+     "m9",
+     "m11"
+    ],
+    "message": "The GF partition between the Living room and the Kitchen/Hall (runs from the external wall to the party wall, with the Living door in it) has no partition measurement. Only m7, m8 and m9 were taken, totalling 7.95 m. The wall clearly exists: m11 runs MR board along its kitchen face. Its length, wall face to wall face through the door, is about 5.92 m, matching the equivalent FF wall m30 (5.91 m). Adding it brings the partitions total from 21.74 m to about 27.66 m.",
+    "expected_total": 27.66
+   }
+  ],
+  "summary": "The takeoff checks out against the drawing for the ceilings, screed, external and party walls, the stair deduction and the MR items. Wet rooms are correctly the Kitchen (enclosed, so full MR), the WC and the Bathroom. One omission must be fixed before pricing: the GF Living/Kitchen-Hall partition (about 5.92 m) is missing from partitions, which should total about 27.66 m rather than 21.74 m."
+ }
+}

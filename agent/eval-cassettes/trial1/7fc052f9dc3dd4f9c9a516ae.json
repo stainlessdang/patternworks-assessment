@@ -1,0 +1,72 @@
+{
+ "key": "7fc052f9dc3dd4f9c9a516ae",
+ "created": "2026-12-20T14:35:32",
+ "promptVersion": "review-4",
+ "model": "claude-opus-5-5",
+ "modelServed": "claude-opus-5-5",
+ "effort": "high",
+ "stopReason": "end_turn",
+ "latencyMs": 26211,
+ "usage": {
+  "input": 7620,
+  "output": 2215
+ },
+ "output": {
+  "rooms": [
+   {
+    "room_id": "GF-1-R1",
+    "wet": false,
+    "reason": "Living room. There is no sanitaryware or worktop."
+   },
+   {
+    "room_id": "GF-1-R2",
+    "wet": false,
+    "reason": "Entrance hall containing the stair flight. Circulation space only."
+   },
+   {
+    "room_id": "GF-1-R3",
+    "wet": true,
+    "reason": "Named KITCHEN and enclosed behind its own door, so it is not open-plan. The full ceiling and partition faces take MR board under the house rule."
+   },
+   {
+    "room_id": "GF-1-R4",
+    "wet": true,
+    "reason": "Named WC: a small enclosed cloakroom off the hall."
+   },
+   {
+    "room_id": "FF-1-R1",
+    "wet": false,
+    "reason": "Bedroom. There is no sanitaryware or en-suite."
+   },
+   {
+    "room_id": "FF-1-R2",
+    "wet": false,
+    "reason": "Bedroom. There is no sanitaryware."
+   },
+   {
+    "room_id": "FF-1-R3",
+    "wet": false,
+    "reason": "Landing, which is circulation space."
+   },
+   {
+    "room_id": "FF-1-R4",
+    "wet": true,
+    "reason": "Named BATHROOM, enclosed with its own door."
+   }
+  ],
+  "issues": [
+   {
+    "severity": "info",
+    "condition": "general",
+    "measurement_ids": [
+     "m10",
+     "m12",
+     "m33"
+    ],
+    "message": "Neither plan draws any sanitaryware or kitchen units, so the wet-room status rests on the room names alone. This is consistent with the house rule. It is worth confirming against the M&E or kitchen layout if one is issued, in case a utility or en-suite is added later.",
+    "expected_total": null
+   }
+  ],
+  "summary": "The takeoff checks out against the drawing. Wall lengths, partition centrelines (14.32 m GF + 14.77 m FF), screed area and perimeter, and the 2.04 m2 stair-flight deduction all agree with the plan geometry. The kitchen, WC and bathroom are correctly treated as wet, with full MR ceilings and MR partition faces; the kitchen gets full MR because it is an enclosed room, not open-plan. Nothing needs correcting before pricing."
+ }
+}

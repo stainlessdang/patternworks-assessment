@@ -1,0 +1,18 @@
+{
+ "synth.maxErrPct": 0.024,
+ "synth.meanErrPct": 0.0029,
+ "synth.withinTol": 1.0,
+ "synth.checksFailed": 0,
+ "synth.deterministic": true,
+ "variants.maxErrPct": 0.02,
+ "variants.withinTol": 1.0,
+ "variants.checksFailed": 0,
+ "sampleA.maxErrPct": 3.14,
+ "sampleA.meanErrPct": 0.97,
+ "sampleA.withinClientTol": true,
+ "sampleA.checksFailed": 0,
+ "review.casesRun": 5,
+ "review.trials": 15,
+ "review.passRate": 1.0,
+ "review.passAllK": 1.0
+}

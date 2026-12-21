@@ -1,0 +1,70 @@
+{
+ "key": "a9e199a993808255da1fc42a",
+ "created": "2026-12-20T14:37:45",
+ "promptVersion": "review-4",
+ "model": "claude-opus-5-5",
+ "modelServed": "claude-opus-5-5",
+ "effort": "high",
+ "stopReason": "end_turn",
+ "latencyMs": 19133,
+ "usage": {
+  "input": 6796,
+  "output": 1822
+ },
+ "output": {
+  "rooms": [
+   {
+    "room_id": "GF-1-R1",
+    "wet": false,
+    "reason": "Living room, no sanitaryware or fittings drawn."
+   },
+   {
+    "room_id": "GF-1-R2",
+    "wet": false,
+    "reason": "Entrance hall with the stair flight; circulation only."
+   },
+   {
+    "room_id": "GF-1-R3",
+    "wet": true,
+    "reason": "Named KITCHEN, so wet under the house rule. It is enclosed with its own door, not open-plan, so all its partition faces take MR board. No units are drawn."
+   },
+   {
+    "room_id": "GF-1-R4",
+    "wet": true,
+    "reason": "Named WC, a small enclosed cloakroom off the hall."
+   },
+   {
+    "room_id": "FF-1-R1",
+    "wet": false,
+    "reason": "Bedroom, no sanitaryware drawn."
+   },
+   {
+    "room_id": "FF-1-R2",
+    "wet": false,
+    "reason": "Bedroom, no sanitaryware drawn."
+   },
+   {
+    "room_id": "FF-1-R3",
+    "wet": false,
+    "reason": "Landing and circulation over the stair."
+   },
+   {
+    "room_id": "FF-1-R4",
+    "wet": true,
+    "reason": "Named BATHROOM, so wet under the house rule."
+   }
+  ],
+  "issues": [
+   {
+    "severity": "warn",
+    "condition": "gf_ceiling",
+    "measurement_ids": [
+     "m1"
+    ],
+    "message": "The stair flight is clearly drawn in the hall (GF-1-R2) against the party wall, but it was not found, so nothing was deducted. The treads run about 0.90 m wide (stringer to party wall) by about 1.94 m long (8 risers drawn). That deduction is about 1.74 m2 per the client convention, giving about 37.28 m2 per plot. Apply the same to plot 2.",
+    "expected_total": 37.28
+   }
+  ],
+  "summary": "The takeoff is sound on sizes: walls, partitions, screed and the MR items all reconcile with the drawing. The wet rooms are correctly the kitchen (enclosed, so all faces MR), the WC and the bathroom. The only correction before pricing is the GF ceiling, which should drop to about 37.28 m2 per plot once the drawn stair flight is deducted."
+ }
+}

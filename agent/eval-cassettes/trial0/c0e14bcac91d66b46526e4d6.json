@@ -1,0 +1,71 @@
+{
+ "key": "c0e14bcac91d66b46526e4d6",
+ "created": "2026-12-20T14:35:27",
+ "promptVersion": "review-4",
+ "model": "claude-opus-5-5",
+ "modelServed": "claude-opus-5-5",
+ "effort": "high",
+ "stopReason": "end_turn",
+ "latencyMs": 21403,
+ "usage": {
+  "input": 7152,
+  "output": 2074
+ },
+ "output": {
+  "rooms": [
+   {
+    "room_id": "GF-1-R1",
+    "wet": false,
+    "reason": "Living room with no sanitaryware or fittings shown; dry."
+   },
+   {
+    "room_id": "GF-1-R2",
+    "wet": false,
+    "reason": "Hall containing the stair flight; circulation space, dry."
+   },
+   {
+    "room_id": "GF-1-R3",
+    "wet": true,
+    "reason": "Named KITCHEN and enclosed by partitions, so not open-plan. No worktops are drawn, but it is a kitchen under the house rule, so it gets full MR ceiling and MR partition faces."
+   },
+   {
+    "room_id": "GF-1-R4",
+    "wet": true,
+    "reason": "Named WC; small cloakroom off the hall. Wet under the house rule."
+   },
+   {
+    "room_id": "FF-1-R1",
+    "wet": false,
+    "reason": "Bedroom with no en-suite or sanitaryware shown; dry."
+   },
+   {
+    "room_id": "FF-1-R2",
+    "wet": false,
+    "reason": "Bedroom with no sanitaryware shown; dry."
+   },
+   {
+    "room_id": "FF-1-R3",
+    "wet": false,
+    "reason": "Landing over the stair; circulation space, dry."
+   },
+   {
+    "room_id": "FF-1-R4",
+    "wet": true,
+    "reason": "Named BATHROOM; wet under the house rule."
+   }
+  ],
+  "issues": [
+   {
+    "severity": "warn",
+    "condition": "mr_tf_ceiling",
+    "measurement_ids": [
+     "m27",
+     "m34"
+    ],
+    "message": "The first-floor BATHROOM (FF-1-R4, 5.03 m2) is classed wet. Its partition faces are taken as MR (m34), but there is no mr_tf_ceiling measurement and no mr_tf_ceiling total. The 'MR share FF' check reports 11%, yet nothing was measured. Add the bathroom ceiling as MR board, about 5.03 m2 per plot. The standard board in tf_ceiling m27 then covers the remaining 42.68 m2, if MR is priced as a substitute rather than an extra.",
+    "expected_total": 5.03
+   }
+  ],
+  "summary": "The geometry is consistent. Screed less the 1.59 m2 GF stair flight gives the GF ceiling, external and party walls tie up on both floors, partitions total 26.44 m, and the kitchen and WC MR items match their rooms. The one gap to fix before pricing is the missing moisture-resistant ceiling to the first-floor bathroom (about 5.03 m2 per plot under mr_tf_ceiling)."
+ }
+}

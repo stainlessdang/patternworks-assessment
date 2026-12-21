@@ -1,0 +1,68 @@
+{
+ "key": "c0e14bcac91d66b46526e4d6",
+ "created": "2026-12-20T14:35:26",
+ "promptVersion": "review-4",
+ "model": "claude-opus-5-5",
+ "modelServed": "claude-opus-5-5",
+ "effort": "high",
+ "stopReason": "end_turn",
+ "latencyMs": 20295,
+ "usage": {
+  "input": 7152,
+  "output": 1959
+ },
+ "output": {
+  "rooms": [
+   {
+    "room_id": "GF-1-R1",
+    "wet": false,
+    "reason": "Living room with no sanitaryware or fittings; dry."
+   },
+   {
+    "room_id": "GF-1-R2",
+    "wet": false,
+    "reason": "Hall containing the stair flight; circulation space, dry."
+   },
+   {
+    "room_id": "GF-1-R3",
+    "wet": true,
+    "reason": "Kitchen. It is a separate room enclosed by partitions, not open-plan, so the whole ceiling and the partition faces take MR board. No units are drawn, so this rests on the room name."
+   },
+   {
+    "room_id": "GF-1-R4",
+    "wet": true,
+    "reason": "WC. Named WC under the stair end of the hall; wet by house rule."
+   },
+   {
+    "room_id": "FF-1-R1",
+    "wet": false,
+    "reason": "Bedroom with no sanitaryware or en-suite drawn; dry."
+   },
+   {
+    "room_id": "FF-1-R2",
+    "wet": false,
+    "reason": "Bedroom with no fittings; dry."
+   },
+   {
+    "room_id": "FF-1-R3",
+    "wet": false,
+    "reason": "Landing; circulation space, dry."
+   },
+   {
+    "room_id": "FF-1-R4",
+    "wet": true,
+    "reason": "Bathroom; wet by name and house rule."
+   }
+  ],
+  "issues": [
+   {
+    "severity": "warn",
+    "condition": "mr_tf_ceiling",
+    "measurement_ids": [],
+    "message": "There is no MR ceiling measurement for the first-floor bathroom FF-1-R4, although it is recognised as wet and has MR partitions (m34). Add an mr_tf_ceiling area equal to the bathroom area, about 5.03 m2 per plot.",
+    "expected_total": 5.03
+   }
+  ],
+  "summary": "Overall the plot 1 takeoff agrees with the geometry. The GF ceiling equals the screed less the 1.59 m2 stair flight, the screed perimeter equals the external plus party wall lengths, partition centrelines total 26.44 m, and the MR partition faces for the kitchen, WC and bathroom check out. The one gap to fix before pricing is the missing moisture-resistant ceiling over the first-floor bathroom (about 5.03 m2 per plot)."
+ }
+}

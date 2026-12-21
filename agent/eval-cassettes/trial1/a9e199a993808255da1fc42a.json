@@ -1,0 +1,70 @@
+{
+ "key": "a9e199a993808255da1fc42a",
+ "created": "2026-12-20T14:37:45",
+ "promptVersion": "review-4",
+ "model": "claude-opus-5-5",
+ "modelServed": "claude-opus-5-5",
+ "effort": "high",
+ "stopReason": "end_turn",
+ "latencyMs": 18808,
+ "usage": {
+  "input": 6796,
+  "output": 1758
+ },
+ "output": {
+  "rooms": [
+   {
+    "room_id": "GF-1-R1",
+    "wet": false,
+    "reason": "Living room with no sanitaryware or fittings shown, so it is a dry room."
+   },
+   {
+    "room_id": "GF-1-R2",
+    "wet": false,
+    "reason": "Hall containing the stair flight, with no wet fittings, so it is a dry room."
+   },
+   {
+    "room_id": "GF-1-R3",
+    "wet": true,
+    "reason": "Named KITCHEN and enclosed behind its own door off the hall, not open-plan. The whole room takes MR ceiling and partition faces."
+   },
+   {
+    "room_id": "GF-1-R4",
+    "wet": true,
+    "reason": "Named WC: a separate small room off the hall, so it is a wet room."
+   },
+   {
+    "room_id": "FF-1-R1",
+    "wet": false,
+    "reason": "Bedroom, so it is a dry room."
+   },
+   {
+    "room_id": "FF-1-R2",
+    "wet": false,
+    "reason": "Bedroom, so it is a dry room."
+   },
+   {
+    "room_id": "FF-1-R3",
+    "wet": false,
+    "reason": "Landing or circulation over the stair, so it is a dry room."
+   },
+   {
+    "room_id": "FF-1-R4",
+    "wet": true,
+    "reason": "Named BATHROOM, so it is a wet room."
+   }
+  ],
+  "issues": [
+   {
+    "severity": "warn",
+    "condition": "gf_ceiling",
+    "measurement_ids": [
+     "m1"
+    ],
+    "message": "A stair flight is clearly drawn in the hall (GF-1-R2) against the party wall. Its treads run from about 0.90 m wide by 1.93 m long between the stringers, roughly 1.74 m2. The code reported 'no stair flight found' and deducted nothing. The client convention requires deducting the drawn flight, so the GF ceiling should be about 39.02 - 1.74 = 37.28 m2. Plot 2 needs the same correction.",
+    "expected_total": 37.28
+   }
+  ],
+  "summary": "The takeoff geometry checks out: the partitions, MR partition faces, wall lengths and screed all reconcile with the drawing. The wet rooms (enclosed kitchen, WC and bathroom) are correctly identified. The one correction before pricing is the GF ceiling (m1). The drawn stair flight in the hall, about 1.74 m2, was missed and should be deducted, giving about 37.28 m2 per plot."
+ }
+}

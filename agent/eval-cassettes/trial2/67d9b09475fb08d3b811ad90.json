@@ -1,0 +1,82 @@
+{
+ "key": "67d9b09475fb08d3b811ad90",
+ "created": "2026-12-20T14:35:27",
+ "promptVersion": "review-4",
+ "model": "claude-opus-5-5",
+ "modelServed": "claude-opus-5-5",
+ "effort": "high",
+ "stopReason": "end_turn",
+ "latencyMs": 20862,
+ "usage": {
+  "input": 7175,
+  "output": 2052
+ },
+ "output": {
+  "rooms": [
+   {
+    "room_id": "GF-1-R1",
+    "wet": false,
+    "reason": "Living room. No sanitaryware or fittings shown, so dry."
+   },
+   {
+    "room_id": "GF-1-R2",
+    "wet": false,
+    "reason": "Hall with the stair flight. Circulation space, dry."
+   },
+   {
+    "room_id": "GF-1-R3",
+    "wet": true,
+    "reason": "Named KITCHEN. It is an enclosed room with its own door, not open-plan, so the whole room is wet under the house rule."
+   },
+   {
+    "room_id": "GF-1-R4",
+    "wet": true,
+    "reason": "Named LOO, which is a ground-floor WC (no pan drawn). WCs are wet rooms under the house rule; the rules engine did not recognise the name."
+   },
+   {
+    "room_id": "FF-1-R1",
+    "wet": false,
+    "reason": "Bedroom, dry."
+   },
+   {
+    "room_id": "FF-1-R2",
+    "wet": false,
+    "reason": "Bedroom, dry."
+   },
+   {
+    "room_id": "FF-1-R3",
+    "wet": false,
+    "reason": "Landing, circulation space, dry."
+   },
+   {
+    "room_id": "FF-1-R4",
+    "wet": true,
+    "reason": "Named BATHROOM, so wet."
+   }
+  ],
+  "issues": [
+   {
+    "severity": "warn",
+    "condition": "mr_gf_ceiling",
+    "measurement_ids": [
+     "m10"
+    ],
+    "message": "The GF LOO (GF-1-R4) is a WC and should have an MR ceiling. m10 only covers the kitchen. Add the LOO's 1.67 m2: 14.52 + 1.67 = 16.19 m2 per plot. The standard board on gf_ceiling (m1) reduces by the same amount when this is priced.",
+    "expected_total": 16.19
+   },
+   {
+    "severity": "warn",
+    "condition": "partitions_mr",
+    "measurement_ids": [
+     "m11",
+     "m30",
+     "m7",
+     "m9"
+    ],
+    "message": "The LOO-side faces of the WC partitions have no MR board. These are the top wall m7 (1.13 m) and the door wall m9 (1.59 m). Add them to partitions_mr: 12.79 + 2.72 = 15.51 m per plot.",
+    "expected_total": 15.51
+   }
+  ],
+  "summary": "Overall geometry checks out. Ceilings, screed, external, party and partition lengths reconcile with the plan dimensions, and the stair deduction follows the client's convention. The one correction is the ground floor LOO: it is a WC and so a wet room, but it was left off MR. Add 1.67 m2 to the MR GF ceiling (16.19 m2) and 2.72 m of partitions_mr (15.51 m) per plot before pricing."
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "key": "67d9b09475fb08d3b811ad90",
+ "created": "2026-12-20T14:35:24",
+ "promptVersion": "review-4",
+ "model": "claude-opus-5-5",
+ "modelServed": "claude-opus-5-5",
+ "effort": "high",
+ "stopReason": "end_turn",
+ "latencyMs": 18039,
+ "usage": {
+  "input": 7175,
+  "output": 1739
+ },
+ "output": {
+  "rooms": [
+   {
+    "room_id": "GF-1-R1",
+    "wet": false,
+    "reason": "Living room with no sanitaryware or fittings shown; dry."
+   },
+   {
+    "room_id": "GF-1-R2",
+    "wet": false,
+    "reason": "Hall containing the stair flight; circulation space, dry."
+   },
+   {
+    "room_id": "GF-1-R3",
+    "wet": true,
+    "reason": "Kitchen with its own door, so it is enclosed rather than open-plan. Kitchens are wet under the house rule, so the whole room takes MR board."
+   },
+   {
+    "room_id": "GF-1-R4",
+    "wet": true,
+    "reason": "LOO is a ground-floor WC. WCs are wet under the house rule, although the rules engine did not recognise the name."
+   },
+   {
+    "room_id": "FF-1-R1",
+    "wet": false,
+    "reason": "Bedroom with no sanitaryware shown; dry."
+   },
+   {
+    "room_id": "FF-1-R2",
+    "wet": false,
+    "reason": "Bedroom with no sanitaryware shown; dry."
+   },
+   {
+    "room_id": "FF-1-R3",
+    "wet": false,
+    "reason": "Landing over the stairwell; circulation space, dry."
+   },
+   {
+    "room_id": "FF-1-R4",
+    "wet": true,
+    "reason": "Bathroom; wet."
+   }
+  ],
+  "issues": [
+   {
+    "severity": "warn",
+    "condition": "mr_gf_ceiling",
+    "measurement_ids": [
+     "m10"
+    ],
+    "message": "The GF LOO (GF-1-R4, 1.67 m2) is a WC and needs an MR ceiling, but m10 covers the kitchen only. Add the LOO: 14.52 + 1.67 = 16.19 m2. The plain gf_ceiling should be reduced by the same area if it is not priced as overlapping.",
+    "expected_total": 16.19
+   },
+   {
+    "severity": "warn",
+    "condition": "partitions_mr",
+    "measurement_ids": [
+     "m11",
+     "m7",
+     "m9"
+    ],
+    "message": "The wet-room faces of the LOO partitions are missing from partitions_mr. These are m7 (1.13 m, the hall/LOO partition along its top) and m9 (1.59 m, the LOO side partition). Adding 2.72 m to the GF figure gives 10.42 m and a plot total of 12.79 + 2.72 = 15.51 m.",
+    "expected_total": 15.51
+   }
+  ],
+  "summary": "The geometry checks out. The GF ceiling equals the 50.39 m2 screed less the 1.79 m2 stair flight, the partitions and walls tie back to the printed dimensions, and the kitchen (enclosed, so fully wet) and bathroom MR items are correct. The one judgement error is the ground-floor LOO: it is a WC, so it needs an MR ceiling (16.19 m2 GF total) and its partition faces need MR board (15.51 m partitions_mr plot total). Correct both before pricing."
+ }
+}

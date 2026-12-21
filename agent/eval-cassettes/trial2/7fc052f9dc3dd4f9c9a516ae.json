@@ -1,0 +1,60 @@
+{
+ "key": "7fc052f9dc3dd4f9c9a516ae",
+ "created": "2026-12-20T14:35:29",
+ "promptVersion": "review-4",
+ "model": "claude-opus-5-5",
+ "modelServed": "claude-opus-5-5",
+ "effort": "high",
+ "stopReason": "end_turn",
+ "latencyMs": 23475,
+ "usage": {
+  "input": 7620,
+  "output": 2031
+ },
+ "output": {
+  "rooms": [
+   {
+    "room_id": "GF-1-R1",
+    "wet": false,
+    "reason": "Living room; no sanitaryware or fittings, dry."
+   },
+   {
+    "room_id": "GF-1-R2",
+    "wet": false,
+    "reason": "Hall with the stair flight; circulation space, dry."
+   },
+   {
+    "room_id": "GF-1-R3",
+    "wet": true,
+    "reason": "Named KITCHEN. It is enclosed with its own door, not open-plan, so the whole room is wet under the house rule."
+   },
+   {
+    "room_id": "GF-1-R4",
+    "wet": true,
+    "reason": "Named WC, a small cloakroom under the house rule, so wet."
+   },
+   {
+    "room_id": "FF-1-R1",
+    "wet": false,
+    "reason": "Bedroom; no en-suite or sanitaryware shown."
+   },
+   {
+    "room_id": "FF-1-R2",
+    "wet": false,
+    "reason": "Bedroom; dry."
+   },
+   {
+    "room_id": "FF-1-R3",
+    "wet": false,
+    "reason": "Landing / circulation; dry."
+   },
+   {
+    "room_id": "FF-1-R4",
+    "wet": true,
+    "reason": "Named BATHROOM, so wet."
+   }
+  ],
+  "issues": [],
+  "summary": "I checked the takeoff against the drawing and found nothing to act on. Floor outline 6.14 x 9.30 m gives 57.06 m2 for the screed and first floor ceiling, and the ground floor ceiling is that less the 2.04 m2 stair flight. Partition runs, wall faces and wet-room MR faces all match the drawn extents. Wet rooms are correctly the enclosed kitchen, the WC and the bathroom, so the takeoff is fit to price as measured."
+ }
+}

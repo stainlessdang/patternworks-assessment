@@ -1,0 +1,73 @@
+{
+ "key": "9bf7d290e1fbd3afbc598972",
+ "created": "2026-12-20T14:35:28",
+ "promptVersion": "review-4",
+ "model": "claude-opus-5-5",
+ "modelServed": "claude-opus-5-5",
+ "effort": "high",
+ "stopReason": "end_turn",
+ "latencyMs": 21936,
+ "usage": {
+  "input": 7386,
+  "output": 2167
+ },
+ "output": {
+  "rooms": [
+   {
+    "room_id": "GF-1-R1",
+    "wet": false,
+    "reason": "Living room with no sanitaryware or worktops; dry."
+   },
+   {
+    "room_id": "GF-1-R2",
+    "wet": false,
+    "reason": "Hall containing the stair flight; circulation space, dry."
+   },
+   {
+    "room_id": "GF-1-R3",
+    "wet": true,
+    "reason": "Kitchen in its own room with a door off the hall, not open-plan, so it takes a full MR ceiling and MR partition faces. No units are drawn, so this rests on the name."
+   },
+   {
+    "room_id": "GF-1-R4",
+    "wet": true,
+    "reason": "Named WC; a small cloakroom off the hall."
+   },
+   {
+    "room_id": "FF-1-R1",
+    "wet": false,
+    "reason": "Bedroom with no sanitaryware; dry."
+   },
+   {
+    "room_id": "FF-1-R2",
+    "wet": false,
+    "reason": "Bedroom with no sanitaryware; dry."
+   },
+   {
+    "room_id": "FF-1-R3",
+    "wet": false,
+    "reason": "Landing and circulation space; dry."
+   },
+   {
+    "room_id": "FF-1-R4",
+    "wet": true,
+    "reason": "Named bathroom. No fittings are drawn, but it is wet by name and use."
+   }
+  ],
+  "issues": [
+   {
+    "severity": "warn",
+    "condition": "partitions",
+    "measurement_ids": [
+     "m7",
+     "m8",
+     "m9",
+     "m11"
+    ],
+    "message": "The ground floor partition between the Living room and the Kitchen/Hall has not been measured. It runs full width at about 5.9 m, from the external wall face to the party wall face, with one door to the Living room. It is drawn on the plan, and its kitchen face is already included in partitions_mr m11, but it has no partitions measurement. Only m7, m8 and m9 exist on GF. The matching first floor wall m30 measures 5.91 m. Add about 5.91 m to GF partitions.",
+    "expected_total": 27.65
+   }
+  ],
+  "summary": "Sizes, the stair deduction (1.97 m2), the screed, the external and party walls, and the MR ceilings and faces all check out against the drawing and the stated rules. The enclosed kitchen is correctly treated as fully wet. The one action before pricing is the missing GF Living/Kitchen-Hall partition, about 5.9 m, which takes plot partitions from 21.74 m to about 27.65 m; plot 2 needs the same correction."
+ }
+}

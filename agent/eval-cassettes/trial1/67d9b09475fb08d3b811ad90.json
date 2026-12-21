@@ -1,0 +1,82 @@
+{
+ "key": "67d9b09475fb08d3b811ad90",
+ "created": "2026-12-20T14:35:29",
+ "promptVersion": "review-4",
+ "model": "claude-opus-5-5",
+ "modelServed": "claude-opus-5-5",
+ "effort": "high",
+ "stopReason": "end_turn",
+ "latencyMs": 23630,
+ "usage": {
+  "input": 7175,
+  "output": 2298
+ },
+ "output": {
+  "rooms": [
+   {
+    "room_id": "GF-1-R1",
+    "wet": false,
+    "reason": "Living room with no sanitaryware or fittings, so dry."
+   },
+   {
+    "room_id": "GF-1-R2",
+    "wet": false,
+    "reason": "Hall with the stair. It is circulation only, so dry."
+   },
+   {
+    "room_id": "GF-1-R3",
+    "wet": true,
+    "reason": "Named kitchen and enclosed by partitions with its own door, not open-plan. The whole room is wet under the house rule, though no worktops are drawn."
+   },
+   {
+    "room_id": "GF-1-R4",
+    "wet": true,
+    "reason": "A LOO is a WC, which the house rule treats as wet. The automated rules did not recognise the name."
+   },
+   {
+    "room_id": "FF-1-R1",
+    "wet": false,
+    "reason": "Bedroom with no sanitaryware, so dry."
+   },
+   {
+    "room_id": "FF-1-R2",
+    "wet": false,
+    "reason": "Bedroom with no sanitaryware, so dry."
+   },
+   {
+    "room_id": "FF-1-R3",
+    "wet": false,
+    "reason": "Landing is circulation only, so dry."
+   },
+   {
+    "room_id": "FF-1-R4",
+    "wet": true,
+    "reason": "Named bathroom, so wet."
+   }
+  ],
+  "issues": [
+   {
+    "severity": "warn",
+    "condition": "mr_gf_ceiling",
+    "measurement_ids": [
+     "m10"
+    ],
+    "message": "The GF LOO (GF-1-R4, 1.67 m2) is a WC and needs a moisture-resistant ceiling, but only the kitchen was taken. Add the LOO to the MR GF ceiling.",
+    "expected_total": 16.19
+   },
+   {
+    "severity": "warn",
+    "condition": "partitions_mr",
+    "measurement_ids": [
+     "m7",
+     "m9",
+     "m11",
+     "m30"
+    ],
+    "message": "The LOO's partition faces get no MR board. These are the face of m7 inside the LOO (about 1.08 m) and the face of m9 inside the LOO (about 1.53 m), roughly 2.6 m in all. Add them to partitions_mr; the plot total rises from 12.79 m to about 15.4 m.",
+    "expected_total": 15.4
+   }
+  ],
+  "summary": "The geometry checks out: the ceiling, screed, perimeter, external, party wall and partition quantities agree with the printed dimensions, and the kitchen and bathroom MR items look right. The one real error is the GF LOO (GF-1-R4). The rules did not recognise the name, but it is a WC and so a wet room, and it needs adding to the MR GF ceiling (about 16.19 m2) and to MR partitions (about 15.4 m) before pricing."
+ }
+}
