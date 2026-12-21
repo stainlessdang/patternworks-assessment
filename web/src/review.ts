@@ -20,7 +20,8 @@ export const flagKey = (f: Flag) => `${f.source ?? "agent"}:${f.message.slice(0,
 
 const RANK: Record<Severity, number> = { fail: 0, warn: 1, review: 2, proposal: 3 };
 
-export function buildQueue(p: Project, plot: string): QueueItem[] {
+export function buildQueue(p: Project, plot: string | string[]): QueueItem[] {
+  const plots = new Set(typeof plot === "string" ? [plot] : plot);
   const byId = new Map(p.measurements.map((m) => [m.id, m]));
   const checked = new Set(p.checkedFlags ?? []);
   const names = new Map(p.conditions.map((c) => [c.id, c.name]));
@@ -51,13 +52,13 @@ export function buildQueue(p: Project, plot: string): QueueItem[] {
   }
   const flagged = new Set(out.flatMap((q) => q.ids));
   const items = p.measurements
-    .filter((m) => m.plot === plot && m.source !== "manual" && !flagged.has(m.id) && (m.status === "proposed" || m.agentKey || m.source === "claude"))
+    .filter((m) => plots.has(m.plot) && m.source !== "manual" && !flagged.has(m.id) && (m.status === "proposed" || m.agentKey || m.source === "claude"))
     .sort((a, b) => (order.get(a.conditionId) ?? 99) - (order.get(b.conditionId) ?? 99)
       || (floorOrder.get(a.floor) ?? 9) - (floorOrder.get(b.floor) ?? 9) || a.id.localeCompare(b.id, undefined, { numeric: true }));
   // one item per condition and floor: an estimator checks "GF partitions" as one picture
   const groups = new Map<string, Measurement[]>();
   for (const m of items) {
-    const k = `${m.conditionId}|${m.floor}|${m.source === "claude" ? "c" : "a"}`;
+    const k = `${m.conditionId}|${m.floor}|${m.plot}|${m.source === "claude" ? "c" : "a"}`;
     groups.set(k, [...(groups.get(k) ?? []), m]);
   }
   for (const ms of groups.values()) {

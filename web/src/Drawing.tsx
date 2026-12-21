@@ -21,12 +21,12 @@ interface Props {
   selectedIds: string[];
   highlightIds: string[];
   focus: { ids: string[]; n: number } | null;
-  showPlot2: boolean;
+  /** The plots drawn; the toggles beside the zoom controls turn each on and off. */
+  plots: string[];
+  onTogglePlot: (plot: string) => void;
   /** Draw the outline of every room the agent found. */
   showRooms: boolean;
   onShowRooms: (on: boolean) => void;
-  /** Turns the mirrored house (plot 2) on and off; absent while plot 2 is the plot being reviewed. */
-  onShowPlot2?: (on: boolean) => void;
   onSelect: (id: string | null) => void;
   /** Shift+click: add the shape to the selection, or take it out. */
   onToggle: (id: string) => void;
@@ -245,10 +245,10 @@ export default function Drawing(p: Props) {
   // same spot again moves to the next shape in that stack; Alt+click or Shift+Tab goes back, Tab on.
   const downAt = useRef<{ x: number; y: number; alt: boolean; shift: boolean; pt: Pt } | null>(null);
   const shown = (m: Measurement) =>
-    conds[m.conditionId]?.visible !== false && m.status !== "rejected" && (p.showPlot2 || m.plot !== "2" || m.id === p.selectedId || p.selectedIds.includes(m.id));
+    conds[m.conditionId]?.visible !== false && m.status !== "rejected" && (p.plots.includes(m.plot) || m.id === p.selectedId || p.selectedIds.includes(m.id));
   // Room outlines are selectable too, as "room:<id>"; after a measurement of the same footprint.
   const rooms = (project.agent?.roomShapes ?? []).filter(
-    (r) => p.showRooms && (p.showPlot2 || r.plot !== "2" || p.selectedId === `room:${r.id}`));
+    (r) => p.showRooms && (p.plots.includes(r.plot) || p.selectedId === `room:${r.id}`));
   const hitShapes = (): HitShape[] => [
     ...project.measurements.filter(shown),
     ...rooms.map((r) => ({ id: `room:${r.id}`, kind: "polygon" as const, points: r.points, rank: 1 })),
@@ -379,7 +379,7 @@ export default function Drawing(p: Props) {
             const isSel = p.selectedId === `room:${r.id}`;
             const xs = r.points.map((q) => q[0]), ys = r.points.map((q) => q[1]);
             return (
-              <g key={r.id} className={`room ${isSel ? "sel" : ""}`} opacity={r.plot === "2" && !isSel ? 0.5 : 1} pointerEvents="none">
+              <g key={r.id} className={`room ${isSel ? "sel" : ""}`} pointerEvents="none">
                 <polygon points={r.points.map((q) => q.join(",")).join(" ")} fill={isSel ? "#334155" : "none"} fillOpacity={0.12}
                   stroke="#334155" strokeWidth={px(isSel ? 2.5 : 1)} strokeDasharray={isSel ? undefined : `${px(4)} ${px(3)}`} />
                 <text x={Math.min(...xs) + px(4)} y={Math.min(...ys) + px(12)} fontSize={px(10)} className="room-tag">
@@ -395,7 +395,6 @@ export default function Drawing(p: Props) {
             const proposed = m.status === "proposed";
             const common = {
               className: `shape ${isSel ? "sel" : ""} ${hl ? "hl" : ""} ${m.source === "claude" ? "claude" : ""}`,
-              opacity: m.plot === "2" && !isSel ? 0.45 : 1,
               "data-id": m.id,
             };
             if (m.kind === "polygon") {
@@ -463,11 +462,15 @@ export default function Drawing(p: Props) {
             Rooms
           </button>
         )}
-        <button className={`plot2 ${p.showPlot2 ? "on" : ""}`} aria-pressed={p.showPlot2} disabled={!p.onShowPlot2}
-          onClick={() => p.onShowPlot2?.(!p.showPlot2)}
-          title={p.onShowPlot2 ? "Show or hide the mirrored house (plot 2) on the drawing" : "Plot 2 is shown while you review it"}>
-          {p.showPlot2 ? "Plot 2 shown" : "Show plot 2"}
-        </button>
+        {project.plots.map((pl) => {
+          const on = p.plots.includes(pl), last = on && p.plots.length === 1;
+          return (
+            <button key={pl} className={`plot2 ${on ? "on" : ""}`} aria-pressed={on} disabled={last} onClick={() => p.onTogglePlot(pl)}
+              title={last ? "At least one plot stays shown" : `Show or hide plot ${pl}`}>
+              Plot {pl}
+            </button>
+          );
+        })}
         <button onClick={() => { const el = wrapRef.current!; zoomAt(el.clientWidth / 2, el.clientHeight / 2, 1.25); }} title="Zoom in" aria-label="Zoom in">+</button>
         <button onClick={() => { const el = wrapRef.current!; zoomAt(el.clientWidth / 2, el.clientHeight / 2, 0.8); }} title="Zoom out" aria-label="Zoom out">−</button>
         <button onClick={fit} title="Fit drawing">Fit</button>

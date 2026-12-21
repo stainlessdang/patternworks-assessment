@@ -18,7 +18,7 @@ React and pdf.js. The drawing is a canvas with an SVG overlay. The workflow it s
 - Deleting an agent item records its `agentKey` in `dismissed`, so a re-run does not bring it back.
 - On the drawing a drag always moves the view and a click without a drag selects, so panning never changes the selection or highlights text.
 - The **Rooms** button beside the zoom controls shows or hides the outline and name of every room the agent found; the choice is remembered. A room is selectable like a shape (after a measurement of the same footprint) and opens the room panel.
-- The drawing shows plot 1 only, to keep it readable. The **Show plot 2** button beside the zoom controls adds the mirrored house, and plot 2 is always shown while it is the plot being reviewed.
+- One setting says which plots are shown and worked on; it starts at plot 1. The drawing, the review queue, the quantities and the exports all follow it. The dropdown in the panel sets it to **All plots** or one plot. The **Plot 1** and **Plot 2** toggles beside the zoom controls change one plot at a time, and the dropdown then reads All, that plot, or **Mixed** (more than one plot, but not all). The last plot shown can't be switched off. With several plots shown, the quantities and exports are their sum.
 - Below 1100 px the measure panel is hidden. Below 760 px the drawing sits above the panel and the measure tools are hidden.
 
 ## Scripts

@@ -41,9 +41,13 @@ test("upload, review Claude's proposal with the keyboard, export", async ({ page
   expect(await qty(page, "Timber partitions MR")).toBeCloseTo(truth.partitions_mr, 1);
   expect(await qty(page, "Timber partitions")).toBeCloseTo(truth.partitions, 1);
   // one verdict on the room covers the mirrored plot too
-  await page.getByLabel("Plot", { exact: true }).selectOption("2");
+  const plotsShown = page.getByLabel("Plots shown");
+  await plotsShown.selectOption("2");
   expect(await qty(page, "MR ground floor ceilings")).toBeCloseTo(truth.mr_gf_ceiling, 1);
-  await page.getByLabel("Plot", { exact: true }).selectOption("1");
+  // all plots: the quantities are the pair's, twice one plot
+  await plotsShown.selectOption("all");
+  expect(await qty(page, "MR ground floor ceilings")).toBeCloseTo(2 * truth.mr_gf_ceiling, 1);
+  await plotsShown.selectOption("1");
 
   // the door rule shows the other number before you switch to it
   const partitions = page.locator(".quantities tbody tr", { hasText: "Timber partitions" }).first();
@@ -136,12 +140,23 @@ test("the checks tab explains the takeoff, with the technical detail tucked away
   await expect(page.locator(".selcount")).toBeHidden();
   await page.keyboard.press("Escape");
 
-  // the mirrored house can be shown on the drawing, whatever the window width
+  // the plot toggles on the drawing and the dropdown are one setting
+  const plotsShown = page.getByLabel("Plots shown");
   const shapes = page.locator(".stage svg .shape");
   const plot1Only = await shapes.count();
-  await page.getByRole("button", { name: "Show plot 2" }).click();
-  await expect(page.getByRole("button", { name: "Plot 2 shown" })).toHaveAttribute("aria-pressed", "true");
+  const toggle1 = page.getByRole("button", { name: "Plot 1", exact: true });
+  const toggle2 = page.getByRole("button", { name: "Plot 2", exact: true });
+  await expect(toggle1).toBeDisabled();                       // the only plot shown can't be hidden
+  await toggle2.click();
+  await expect(toggle2).toHaveAttribute("aria-pressed", "true");
+  await expect(plotsShown).toHaveValue("all");
   expect(await shapes.count()).toBeGreaterThan(plot1Only);
+  await toggle1.click();
+  await expect(plotsShown).toHaveValue("2");
+  await expect(toggle2).toBeDisabled();
+  await plotsShown.selectOption("1");
+  await expect(toggle1).toHaveAttribute("aria-pressed", "true");
+  await expect(toggle2).toHaveAttribute("aria-pressed", "false");
   await page.locator(".badge").click();
   await expect(page.locator(".checks li")).not.toHaveCount(0);
   await expect(page.locator(".rooms")).toContainText("LOO");

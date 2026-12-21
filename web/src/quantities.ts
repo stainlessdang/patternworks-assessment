@@ -46,12 +46,14 @@ export function quantity(m: Measurement, mPerPt: number, throughDoors: boolean):
 
 export type Summary = Record<string, Record<string, number>>;
 
-export function summary(p: Project, plot: string): Summary {
+/** Quantities per condition and floor, for one plot or the sum of several. */
+export function summary(p: Project, plot: string | string[]): Summary {
   const out: Summary = {};
   if (!p.scale) return out;
   const k = p.scale.mmPerPt / 1000;
+  const plots = new Set(typeof plot === "string" ? [plot] : plot);
   for (const m of p.measurements) {
-    if (m.plot !== plot || m.status === "rejected") continue;
+    if (!plots.has(m.plot) || m.status === "rejected") continue;
     const q = quantity(m, k, p.settings.partitionsThroughDoors);
     const row = (out[m.conditionId] ??= {});
     const floor = m.floor || "-";
@@ -59,6 +61,13 @@ export function summary(p: Project, plot: string): Summary {
     row.total = (row.total ?? 0) + q;
   }
   return out;
+}
+
+/** How a set of plots reads in text: "plot 1", "plots 1 and 2", "all plots". */
+export function plotsLabel(shown: string[], all: string[]): string {
+  if (shown.length === 1) return `plot ${shown[0]}`;
+  if (all.length > 1 && all.every((p) => shown.includes(p))) return "all plots";
+  return `plots ${shown.slice(0, -1).join(", ")} and ${shown.at(-1)}`;
 }
 
 export const fmt = (v: number | undefined, unit: string) =>

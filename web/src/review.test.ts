@@ -45,6 +45,12 @@ describe("review queue", () => {
     expect(ids).not.toContain("gone");
     expect(q.some((x) => x.detail === "fyi")).toBe(false);
   });
+  it("covers every plot asked for, each group in its own plot", () => {
+    const q = buildQueue(project(), ["1", "2"]);
+    const ids = q.flatMap((x) => x.ids);
+    expect(ids).toContain("m4");
+    expect(q.find((x) => x.ids.includes("m4"))!.ids).toEqual(["m4"]);
+  });
   it("groups proposals by condition and floor", () => {
     const p = project();
     p.measurements.push(m("m6"));

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Drawing, { type Tool } from "./Drawing";
 import { api } from "./api";
 import { IconArea, IconCount, IconLine, IconPan, IconScale, IconSelect, IconUndo } from "./icons";
-import { fmt, polyLength, summary } from "./quantities";
+import { fmt, plotsLabel, polyLength, summary } from "./quantities";
 import { buildQueue, health, markChecked, nextOpen, progress, remove, setStatus, type QueueItem } from "./review";
 import type { AgentJob, Condition, Measurement, Project, ProjectListItem, Pt, Style } from "./types";
 import { ChecksPanel, Inspector, QuantitiesPanel, ReviewPanel, RoomPanel, SelectionPanel, unitOf } from "./panels";
@@ -111,8 +111,11 @@ function Workspace({ slug, autorun, onClose }: { slug: string; autorun: boolean;
   }, []);
   const [highlight, setHighlight] = useState<string[]>([]);
   const [focus, setFocus] = useState<{ ids: string[]; n: number } | null>(null);
-  const [plot, setPlot] = useState("1");
-  const [showPlot2, setShowPlot2] = useState(false);
+  // The plots shown and worked on: the drawing, the queue, the quantities and the export all
+  // follow it. The dropdown sets it (all plots, or one); the toggles on the drawing change one
+  // plot at a time, and the dropdown then reads All, that plot, or Mixed.
+  const [plots, setPlots] = useState<string[]>(["1"]);
+  const plotKey = plots.join(",");
   const [showRooms, setShowRooms] = useState(() => localStorage.getItem("takeoff.showRooms") !== "0");
   useEffect(() => localStorage.setItem("takeoff.showRooms", showRooms ? "1" : "0"), [showRooms]);
   const [tab, setTab] = useState<Tab>("review");
@@ -151,7 +154,7 @@ function Workspace({ slug, autorun, onClose }: { slug: string; autorun: boolean;
     load().then((p) => {
       // open on the first thing to decide, zoomed to it
       if (!live || !p.agent) return;
-      const q = buildQueue(p, "1");
+      const q = buildQueue(p, plots);
       const i = nextOpen(q, -1);
       if (i >= 0) window.setTimeout(() => live && show(q, i), 50);
     }).catch((e) => live && setError(String(e)));
@@ -242,7 +245,7 @@ function Workspace({ slug, autorun, onClose }: { slug: string; autorun: boolean;
           selectOne(null);
           setHighlight([]);
           setInspect(false);
-          cursorRef.current = Math.max(0, nextOpen(buildQueue(p, plot), -1));
+          cursorRef.current = Math.max(0, nextOpen(buildQueue(p, plots), -1));
           setCursor(cursorRef.current);
         }
       } catch (e) {
@@ -250,13 +253,13 @@ function Workspace({ slug, autorun, onClose }: { slug: string; autorun: boolean;
       }
     }, 700);
     return () => window.clearInterval(t);
-  }, [job?.running, slug, load, plot]);
+  }, [job?.running, slug, load, plotKey]);
 
-  const queue = useMemo(() => (project ? buildQueue(project, plot) : []), [project, plot]);
+  const queue = useMemo(() => (project ? buildQueue(project, plots) : []), [project, plotKey]);
   const prog = progress(queue);
   const current = queue[cursor] ?? null;
 
-  const liveQueue = useCallback(() => (projRef.current ? buildQueue(projRef.current, plot) : []), [plot]);
+  const liveQueue = useCallback(() => (projRef.current ? buildQueue(projRef.current, plots) : []), [plotKey]);
   const goTo = useCallback((i: number) => show(liveQueue(), i), [show, liveQueue]);
   const step = useCallback((dir: 1 | -1) => {
     const q = liveQueue();
@@ -267,7 +270,7 @@ function Workspace({ slug, autorun, onClose }: { slug: string; autorun: boolean;
   const decide = useCallback((how: "accept" | "reject" | "checked") => {
     const cur = projRef.current;
     if (!cur || readOnlyRef.current) return;
-    const q = buildQueue(cur, plot);
+    const q = buildQueue(cur, plots);
     const it = q[cursorRef.current];
     if (!it) return;
     const open = it.ids.filter((id) => cur.measurements.find((m) => m.id === id)?.status === "proposed");
@@ -275,10 +278,17 @@ function Workspace({ slug, autorun, onClose }: { slug: string; autorun: boolean;
     if (how !== "checked" && open.length) next = setStatus(next, open, how === "accept" ? "accepted" : "rejected");
     if (it.kind === "flag" && !(cur.checkedFlags ?? []).includes(it.key) && (how === "checked" || open.length)) next = markChecked(next, it.key);
     if (next !== cur) commit(next, true);  // nothing to decide is not an edit, and not an undo step
-    const q2 = buildQueue(next, plot);
+    const q2 = buildQueue(next, plots);
     const i = nextOpen(q2, cursorRef.current);
     if (i >= 0) show(q2, i);
-  }, [plot, commit, show]);
+  }, [plotKey, commit, show]);
+  const changePlots = (next: string[]) => {
+    setPlots(project ? project.plots.filter((p) => next.includes(p)) : next);
+    cursorRef.current = 0;
+    setCursor(0);
+    setInspect(false);
+  };
+  const plotChoice = !project ? "1" : plots.length === project.plots.length ? "all" : plots.length === 1 ? plots[0] : "mixed";
 
   const conds = project?.conditions ?? [];
   const active = conds.find((c) => c.id === activeId) ?? null;
@@ -324,7 +334,7 @@ function Workspace({ slug, autorun, onClose }: { slug: string; autorun: boolean;
 
   const placeOf = (pt: Pt): { floor: string; plot: string } => {
     const pl = project.plans?.find((q) => pt[0] >= q.bbox[0] - 15 && pt[0] <= q.bbox[2] + 15 && pt[1] >= q.bbox[1] - 15 && pt[1] <= q.bbox[3] + 15);
-    if (!pl) return { floor: project.floors[0] ?? "GF", plot };
+    if (!pl) return { floor: project.floors[0] ?? "GF", plot: plots[0] };
     const left = pl.plotLeft ?? "1";
     return { floor: pl.floor, plot: pt[0] < pl.axisX ? left : left === "1" ? "2" : "1" };
   };
@@ -419,8 +429,11 @@ function Workspace({ slug, autorun, onClose }: { slug: string; autorun: boolean;
             setMulti(next.length > 1 ? next : []);
             setSelectedId(next[next.length - 1] ?? null);
             setInspect(next.length > 0);
-          }} focus={focus} showPlot2={showPlot2 || plot === "2"}
-          onShowPlot2={plot === "2" ? undefined : setShowPlot2}
+          }} focus={focus} plots={plots}
+          onTogglePlot={(pl) => {
+            const next = plots.includes(pl) ? plots.filter((x) => x !== pl) : [...plots, pl];
+            if (next.length) changePlots(next);   // at least one plot stays shown
+          }}
           onSelect={(id) => {
             selectOne(id);
             setInspect(!!id);
@@ -460,8 +473,11 @@ function Workspace({ slug, autorun, onClose }: { slug: string; autorun: boolean;
           </button>
           <button role="tab" className={tab === "quantities" ? "on" : ""} onClick={() => { setInspect(false); setTab("quantities"); }}>Quantities</button>
           <button role="tab" className={tab === "checks" ? "on" : ""} onClick={() => { setInspect(false); setTab("checks"); }}>Checks</button>
-          <select value={plot} onChange={(e) => { setPlot(e.target.value); cursorRef.current = 0; setCursor(0); setInspect(false); }} title="Plot" aria-label="Plot">
+          <select value={plotChoice} onChange={(e) => changePlots(e.target.value === "all" ? project.plots : [e.target.value])}
+            title="Plots shown" aria-label="Plots shown">
+            <option value="all">All plots</option>
             {project.plots.map((p) => <option key={p} value={p}>Plot {p}</option>)}
+            {plotChoice === "mixed" && <option value="mixed" disabled>Mixed</option>}
           </select>
         </div>
         {multi.length > 1 ? (
@@ -477,20 +493,20 @@ function Workspace({ slug, autorun, onClose }: { slug: string; autorun: boolean;
             onDelete={() => { update((p) => remove(p, [sel.id])); selectOne(null); setInspect(false); }}
             onClose={() => { setInspect(false); selectOne(null); }} />
         ) : tab === "review" ? (
-          <ReviewPanel project={project} queue={queue} cursor={cursor} plot={plot} mPerPt={mPerPt} readOnly={readOnly}
+          <ReviewPanel project={project} queue={queue} cursor={cursor} plots={plots} mPerPt={mPerPt} readOnly={readOnly}
             onGo={goTo} onDecide={decide} onRun={runAgent}
             onAcceptRest={() => {
-              const ids = project.measurements.filter((m) => m.plot === plot && m.status === "proposed").map((m) => m.id);
-              if (ids.length && window.confirm(`Accept all ${ids.length} remaining proposals for plot ${plot} without looking at them?`)) {
+              const ids = project.measurements.filter((m) => plots.includes(m.plot) && m.status === "proposed").map((m) => m.id);
+              if (ids.length && window.confirm(`Accept all ${ids.length} remaining proposals for ${plotsLabel(plots, project.plots)} without looking at them?`)) {
                 update((p) => setStatus(p, ids, "accepted"));
               }
             }} />
         ) : tab === "quantities" ? (
-          <QuantitiesPanel project={project} plot={plot} readOnly={readOnly}
+          <QuantitiesPanel project={project} plots={plots} readOnly={readOnly}
             onDoors={(v) => update((p) => ({ ...p, settings: { ...p.settings, partitionsThroughDoors: v } }))}
-            onExport={async () => { await flush(); window.location.href = api.xlsxUrl(slug, plot); }}
-            onCsv={() => exportCsv(project, plot)}
-            onPick={(cid) => { setActiveId(cid); const ids = project.measurements.filter((m) => m.conditionId === cid && m.plot === plot && m.status !== "rejected").map((m) => m.id); setHighlight(ids); if (ids.length) setFocus((f) => ({ ids, n: (f?.n ?? 0) + 1 })); }} />
+            onExport={async () => { await flush(); window.location.href = api.xlsxUrl(slug, plotKey); }}
+            onCsv={() => exportCsv(project, plots)}
+            onPick={(cid) => { setActiveId(cid); const ids = project.measurements.filter((m) => m.conditionId === cid && plots.includes(m.plot) && m.status !== "rejected").map((m) => m.id); setHighlight(ids); if (ids.length) setFocus((f) => ({ ids, n: (f?.n ?? 0) + 1 })); }} />
         ) : (
           <ChecksPanel project={project} onShow={(ids) => { setHighlight(ids); selectOne(ids[0] ?? null); if (ids.length) setFocus((f) => ({ ids, n: (f?.n ?? 0) + 1 })); }} />
         )}
@@ -499,9 +515,9 @@ function Workspace({ slug, autorun, onClose }: { slug: string; autorun: boolean;
   );
 }
 
-function exportCsv(p: Project, plot: string) {
-  const s = summary(p, plot);
-  const rows = [["Condition", "Style", "Unit", ...p.floors, "Total (one plot)"]];
+function exportCsv(p: Project, plots: string[]) {
+  const s = summary(p, plots);
+  const rows = [["Condition", "Style", "Unit", ...p.floors, plots.length === 1 ? "Total (one plot)" : `Total (${plotsLabel(plots, p.plots)})`]];
   for (const c of p.conditions) {
     const r = s[c.id] ?? {};
     rows.push([c.name, c.style, unitOf(c), ...p.floors.map((f) => fmt(r[f] ?? 0, unitOf(c))), fmt(r.total ?? 0, unitOf(c))]);
@@ -509,7 +525,7 @@ function exportCsv(p: Project, plot: string) {
   const blob = new Blob([rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n")], { type: "text/csv" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `${p.name} - quantities plot ${plot}.csv`;
+  a.download = `${p.name} - quantities ${plotsLabel(plots, p.plots)}.csv`;
   a.click();
 }
 

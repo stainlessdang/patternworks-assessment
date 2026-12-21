@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { fmt, quantity, summary } from "./quantities";
+import { fmt, plotsLabel, quantity, summary } from "./quantities";
 import type { QueueItem } from "./review";
 import type { Condition, Measurement, Project, RoomShape, Style } from "./types";
 
@@ -17,8 +17,8 @@ function qtyOf(p: Project, ids: string[], mPerPt: number | null) {
   return `${fmt(v, unitOf(c))} ${unitOf(c)}`;
 }
 
-export function ReviewPanel({ project, queue, cursor, plot, mPerPt, readOnly, onGo, onDecide, onRun, onAcceptRest }: {
-  project: Project; queue: QueueItem[]; cursor: number; plot: string; mPerPt: number | null; readOnly: boolean;
+export function ReviewPanel({ project, queue, cursor, plots, mPerPt, readOnly, onGo, onDecide, onRun, onAcceptRest }: {
+  project: Project; queue: QueueItem[]; cursor: number; plots: string[]; mPerPt: number | null; readOnly: boolean;
   onGo: (i: number) => void; onDecide: (how: "accept" | "reject" | "checked") => void; onRun: () => void; onAcceptRest: () => void;
 }) {
   const a = project.agent;
@@ -38,7 +38,8 @@ export function ReviewPanel({ project, queue, cursor, plot, mPerPt, readOnly, on
   }
   const done = queue.filter((q) => q.done).length;
   const cur = queue[cursor];
-  const open = project.measurements.filter((m) => m.plot === plot && m.status === "proposed").length;
+  const open = project.measurements.filter((m) => plots.includes(m.plot) && m.status === "proposed").length;
+  const where = plotsLabel(plots, project.plots);
   const colors = new Map(project.conditions.map((c) => [c.id, c.color]));
   const swatches = (q: QueueItem) => (
     <span className="sws" aria-hidden>
@@ -51,7 +52,7 @@ export function ReviewPanel({ project, queue, cursor, plot, mPerPt, readOnly, on
       <div className="progress" aria-label="Review progress">
         <div className="bar"><span style={{ width: `${queue.length ? (100 * done) / queue.length : 100}%` }} /></div>
         <span className={`small ${allDone ? "ok-t" : ""}`}>
-          <b>{done}</b> of {queue.length} decided · plot {plot}{allDone ? " · all done, ready to export" : ""}
+          <b>{done}</b> of {queue.length} decided · {where}{allDone ? " · all done, ready to export" : ""}
         </span>
       </div>
       <ul className="queue" ref={listRef}>
@@ -87,7 +88,7 @@ export function ReviewPanel({ project, queue, cursor, plot, mPerPt, readOnly, on
               <button onClick={() => onGo(Math.min(queue.length - 1, cursor + 1))}>Next <kbd>J</kbd></button>
             </div>
           </div>
-        ) : <div className="card empty-card muted small">Nothing to review on plot {plot}.</div>}
+        ) : <div className="card empty-card muted small">Nothing to review on {where}.</div>}
         <div className="dock-foot">
           {open > 0
             ? <button className="link" disabled={readOnly} onClick={onAcceptRest}>Accept the remaining {open}…</button>
@@ -103,15 +104,15 @@ export function ReviewPanel({ project, queue, cursor, plot, mPerPt, readOnly, on
   );
 }
 
-export function QuantitiesPanel({ project, plot, readOnly, onDoors, onExport, onCsv, onPick }: {
-  project: Project; plot: string; readOnly: boolean; onDoors: (through: boolean) => void; onExport: () => void; onCsv: () => void;
+export function QuantitiesPanel({ project, plots, readOnly, onDoors, onExport, onCsv, onPick }: {
+  project: Project; plots: string[]; readOnly: boolean; onDoors: (through: boolean) => void; onExport: () => void; onCsv: () => void;
   onPick: (conditionId: string) => void;
 }) {
   const through = project.settings.partitionsThroughDoors;
-  const s = summary(project, plot);
-  const alt = summary({ ...project, settings: { ...project.settings, partitionsThroughDoors: !through } }, plot);
-  const pending = (cid: string) => project.measurements.filter((m) => m.conditionId === cid && m.plot === plot && m.status === "proposed").length;
-  const totalPending = project.measurements.filter((m) => m.plot === plot && m.status === "proposed").length;
+  const s = summary(project, plots);
+  const alt = summary({ ...project, settings: { ...project.settings, partitionsThroughDoors: !through } }, plots);
+  const pending = (cid: string) => project.measurements.filter((m) => m.conditionId === cid && plots.includes(m.plot) && m.status === "proposed").length;
+  const totalPending = project.measurements.filter((m) => plots.includes(m.plot) && m.status === "proposed").length;
   const hasDoors = project.measurements.some((m) => m.doorGaps?.length);
   if (!project.scale) return <p className="pad muted">Set the scale (or run the agent) to see quantities.</p>;
   return (
@@ -146,7 +147,7 @@ export function QuantitiesPanel({ project, plot, readOnly, onDoors, onExport, on
         </div>
       )}
       <p className="muted small">
-        Plot {plot}, one house of the pair. Rejected items are left out.
+        {plots.length === 1 ? `Plot ${plots[0]}, one house of the pair.` : `Totals for ${plotsLabel(plots, project.plots)} together.`} Rejected items are left out.
         {totalPending > 0 && <> <b className="warn-t">{totalPending} item{totalPending > 1 ? "s" : ""} not yet reviewed</b> are in these totals.</>}
       </p>
       <div className="row">

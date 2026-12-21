@@ -1,7 +1,7 @@
 // Parity with agent/takeoff_agent/quantities.py: both run the cases in tests/fixtures/quantity_cases.json.
 import { describe, expect, it } from "vitest";
 import cases from "../../tests/fixtures/quantity_cases.json";
-import { quantity, summary } from "./quantities";
+import { quantity, summary, plotsLabel } from "./quantities";
 import type { Measurement, Project } from "./types";
 
 describe("quantity matches the Python twin", () => {
@@ -23,6 +23,14 @@ describe("summary", () => {
   it("adds per floor and plot, leaving out rejected items", () => {
     expect(summary(p, "1").a).toEqual({ GF: 1, FF: 1, total: 2 });
     expect(summary(p, "2").a.total).toBe(1);
+  });
+  it("totals several plots together", () => {
+    expect(summary(p, ["1", "2"]).a.total).toBe(3);
+  });
+  it("names a set of plots in words", () => {
+    expect(plotsLabel(["1"], ["1", "2"])).toBe("plot 1");
+    expect(plotsLabel(["1", "2"], ["1", "2"])).toBe("all plots");
+    expect(plotsLabel(["1", "3"], ["1", "2", "3"])).toBe("plots 1 and 3");
   });
   it("is empty without a scale", () => {
     expect(summary({ ...p, scale: null }, "1")).toEqual({});

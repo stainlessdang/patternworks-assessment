@@ -96,6 +96,7 @@ main { position: relative; overflow: hidden; min-height: 0; }
 .zoombar { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 4px; align-items: center; }
 .zoombar button { min-width: 34px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .zoombar .plot2 { margin-right: 6px; }
+.zoombar .plot2.on:disabled { opacity: 1; cursor: not-allowed; }  /* on, and the last plot shown: stays looking on */
 .zoombar .live { background: #111; color: #fff; padding: 3px 8px; border-radius: 4px; font-variant-numeric: tabular-nums; }
 .overlay-msg { position: absolute; left: 50%; top: 40%; transform: translateX(-50%); background: #fff; padding: 10px 16px; border-radius: 6px; border: 1px solid var(--line); }
 .banner { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: #111827; color: #fff; padding: 9px 16px; border-radius: 8px; display: flex; gap: 8px; align-items: center; max-width: calc(100% - 24px); box-shadow: 0 4px 14px rgba(0,0,0,.2); }
@@ -110,7 +111,8 @@ main { position: relative; overflow: hidden; min-height: 0; }
 
 /* right panel */
 .tabs { display: flex; gap: 4px; padding: 8px 10px; border-bottom: 1px solid var(--line); align-items: center; position: sticky; top: 0; background: var(--panel); z-index: 1; }
-.tabs select { margin-left: auto; }
+.tabs button { white-space: nowrap; }
+.tabs select { margin-left: auto; min-width: 0; max-width: 104px; }
 .tabs .count { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: #fff; font-size: 11px; }
 .quantities, .checks-panel { padding: 10px 12px 14px; }
 /* Review: fixed frame like a tool palette. Progress on top, the list scrolls in the middle, the

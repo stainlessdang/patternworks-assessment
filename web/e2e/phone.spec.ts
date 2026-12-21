@@ -12,7 +12,7 @@ test("on a phone: drawing above, review below, nothing off-screen", async ({ pag
   await expect(page.getByTestId("current")).toBeVisible();
   await expect(page.getByTestId("drawing")).toBeVisible();
   await expect(page.locator("aside.left")).toBeHidden();
-  await expect(page.getByRole("button", { name: "Show plot 2" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Plot 2", exact: true })).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   await page.getByTestId("current").getByRole("button", { name: /^Accept/ }).click();
