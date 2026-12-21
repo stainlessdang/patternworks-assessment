@@ -1,0 +1,54 @@
+# Client material: drawings, reference sheets and anything rendered or recorded from them.
+# The pack and project data stay on this machine; never commit them.
+pack/
+data/
+scratch/
+*.pdf
+*.xlsx
+*.xls
+*.docx
+*.dwg
+*.dxf
+
+# Secrets (.env.example holds names only, no values)
+.env
+.env.*
+!.env.example
+
+# Local tool settings (Claude Code launch configs, per-user settings)
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node and the web build
+node_modules/
+web/dist/
+web/.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# Test and eval output, regenerated on every run
+# (results/eval/report.md and baseline.json stay tracked: the docs link the report, the eval needs the baseline)
+web/e2e/.tmp/
+web/test-results/
+web/playwright-report/
+results/eval/report.json
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
